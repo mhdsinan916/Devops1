@@ -1,0 +1,72 @@
+{% extends 'customer_base.html' %}
+
+{% block title %}
+User Home | TFP 
+{% endblock%}
+
+{% load static %}
+
+
+{% block content %}
+
+  
+  <!-------------------------------------------------------------------------------------------------------------- -->
+    
+    <div class="prd-heading">
+        <p>Welcome Back</p><h3> {{ customer.name }}</h3>
+
+    <!-- messages -->
+        <div id="errMsg">
+            {% if messages %}
+            <div class="messages" >
+            {% for message in messages %}
+                <p style="text-align: center;" {% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</p>
+            {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        
+    </div>
+
+    <!-- nav for user profile (in style-3) -->
+    <div class="prf-nav">
+
+        <a href="{% url 'user_profile' %}"><button id="">Manage Account</button></a>
+        <a href="{% url 'orders_view' %}"><button id="">Your Orders</button></a>
+        <a href="{% url 'history' %}"><button id="">Purchase History</button></a>
+
+    </div>
+
+
+    <!-- manage your acconut -->
+    <div class="man-ac">
+        <div>
+            <h4>Personal Details</h4>
+            <p>{{ customer.name }}</p>
+            <p>{{ customer.email }}</p>
+            <p>{{ customer.phone }}</p>
+        </div>
+
+        <div id="view-ad">
+            <h4>Address</h4>
+            <p>{{ customer.house }}</p>
+            <p>{{ customer.landmark }}</p>
+            <p>{{ customer.city }}</p>
+            <p>{{ customer.pincode }}</p>
+            <button class="edit-btn" id="ed-ad-btn">Edit Address</button>
+        </div>
+
+        <div id="edit-ad">
+            <form action="edit_customer_address" method="post">
+                {% csrf_token %}
+                <input type="text" name="house" placeholder="House No/Name">
+                <input type="text" name="landmark" placeholder="Land Mark">
+                <input type="text" name="city" placeholder="City">
+                <input type="text" name="pincode" placeholder="Pin Code">
+                <button type="submit" class="edit-btn" id="save-ad">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+
+{% endblock%}

@@ -1,0 +1,192 @@
+{% extends 'designer_base.html' %}
+
+{% block title %}
+Add New Product
+{% endblock%}
+
+{% load static %}
+
+{% block content %}
+
+<form action="{% url 'add_product' %}" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <!-- {{ form.as_p }} -->
+
+    <div class="add-main">
+
+        <table>
+            <tr>
+                <!-- Product name -->
+                <td class="first-td"><label for="prd_name">Product Name</label></td>
+                <td class="second-td"><input type="text" name="prd_name"></td>
+                <!-- image 1 -->
+                <td class="third-td">Image 1</td>
+                <td class="fourth-td"><input type="file" name="image1" id="image"></td>
+            </tr>
+
+            <tr>
+                <!-- category 1 -->
+                <td class="first-td">Category 1</td>
+                <td class="second-td">
+                    <select id="category1" value="{{ form.category1 }}" name="category1" onchange="populateCategory2()">
+                        <option value="">Select category 1</option>
+                        <option value="Men's Topwear">Men's Topwear</option>
+                        <option value="Men's Bottomwear">Men's Bottomwear</option>
+                        <option value="Women's Fusion Wear">Women's Fusion Wear</option>
+                        <option value="Women's Ethnic Wear">Women's Ethnic Wear</option>
+                    </select>
+                </td>
+                <!-- image 2 -->
+                <td class="third-td">Image 2</td>
+                <td class="fourth-td"><input type="file" name="image2" id="image"></td>
+            </tr>
+
+            <tr>
+                <!-- category 2 -->
+                <td class="first-td">Category 2</td>
+                <td class="second-td">
+                    <select id="category2" name="category2" value="{{ form.category2 }}">
+                        <option value="">Select category 2</option>
+                    </select>
+                </td>
+                <!-- image 3 -->
+                <td class="third-td">Image 3</td>
+                <td class="fourth-td"><input type="file" name="image3" id="image"></td>
+            </tr>
+
+            <tr>
+                <!-- price -->
+                <td class="first-td">Price</td>
+                <td class="second-td"><input type="text" name="price"></td>
+                <!-- image 4 -->
+                <td class="third-td">Image 4 </td>
+                <td class="fourth-td"><input type="file" name="image4" id="image"></td>
+            </tr>
+
+        </table>
+
+        <hr>
+        <h5>Specifications</h5>
+        <!-- specifications -->
+        <table>
+            <tr>
+                <td class="first-td">Size & Fit</td>
+                <td class="second">
+                    <select name="fit" id="" value="{{ form.fit }}">
+                        <option value="Classic Fit">Classic Fit</option>
+                        <option value="Slim Fit">Slim Fit</option>
+                        <option value="Regular Fit">Regular Fit</option>
+                        <option value="Skin Fit">Skin Fit</option>
+                    </select>
+                </td>
+                <td class="first-td">Material</td>
+                <td class="second">
+                    <select name="material" id="" value="{{ form.material }}">
+                        <option value="Cotton">Cotton</option>
+                        <option value="Silk">Silk</option>
+                        <option value="Linen">Linen</option>
+                        <option value="Polyester">Polyester</option>
+                        <option value="Nylon">Nylon</option>
+                        <option value="Denim">Denim</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td class="first-td">Care</td>
+                <td class="second">
+                    <select name="care" id="" value="{{ form.care }}">
+                        <option value="Machine Wash">Machine Wash</option>
+                        <option value="Normal Wash">Normal Wash</option>
+                    </select>
+                </td>
+                <td class="first-td">Occasion</td>
+                <td class="second">
+                    <select name="occasion" id="" value="{{ form.occasion }}">
+                        <option value="Classic">Classic</option>
+                        <option value="Formal">Formal</option>
+                        <option value="Ethnic">Ethnic</option>
+                        <option value="Casual">Casual</option>
+                        <option value="Sporty">Sporty</option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+
+        <hr>
+        <h5>Size and Stock</h5>
+
+        <table>
+            <tr>
+                <!-- size and stock -->
+                <td>S</td>
+                <td class="size-input"><input type="text" name="small"></td>
+                <td>M</td>
+                <td class="size-input"><input type="text" name="medium"></td>
+                <td>L</td>
+                <td class="size-input"><input type="text" name="large"></td>
+                <td>XL</td>
+                <td class="size-input"><input type="text" name="extra_large"></td>
+            </tr>
+        </table>
+
+        <div>
+            <!-- buttons -->
+            <button type="submit" class="add-btn">Submit</button>
+            <button type="reset" class="reset-btn">Reset</button>
+        </div>
+    </div>
+</form>
+
+
+<script>
+    function populateCategory2() {
+      var category1 = document.getElementById("category1");
+      var category2 = document.getElementById("category2");
+    
+      // Remove existing options
+      category2.innerHTML = "";
+    
+      // Add new options based on selected category1
+      if (category1.value === "Men's Topwear") {
+        var options = ["T-shirts", "Casual shirts", "Formal shirts", "Jackets", "Sweatshirts & Hoodies", "Blazers & Coats"];
+      } else if (category1.value === "Men's Bottomwear") {
+        var options = ["Jeans", "Casual Trousers", "Formal Trousers", "Shorts & 3/4ths", "Track pants & Joggers"];
+      } else if (category1.value === "Women's Fusion Wear") {
+        var options = ["Gowns", "Pants & Shorts", "Jackets & Shrugs", "Tops", "Shirts & T-shirts", "Jeans"];
+      } else if (category1.value === "Women's Ethnic Wear") {
+        var options = ["Kurthas", "Salwars & Churidars", "Skirts & Ghagras", "Sarees", "Dress materials", "Dupattas"];
+      }
+    
+      // Add options to category2
+      for (var i = 0; i < options.length; i++) {
+        var option = document.createElement("option");
+        option.text = options[i];
+        option.value = options[i];
+        category2.add(option);
+      }
+    }
+    </script>
+    
+
+ 
+{% if form.errors %}
+<div class="alert alert-danger">
+  <strong>Form errors:</strong>
+  <ul>
+    {% for field in form %}
+      {% if field.errors %}
+        <li>{{ field.label }}:
+          <ul>
+            {% for error in field.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+
+{% endblock %}
